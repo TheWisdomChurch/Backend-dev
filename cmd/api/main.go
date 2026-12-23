@@ -165,6 +165,9 @@ func main() {
 		logger.Error("failed to run migrations", "error", err)
 		os.Exit(1)
 	}
+	if err := database.EnsureWPC27Form(db.DB); err != nil {
+		logger.Warn("failed to ensure wpc-2027 form seed", "error", err)
+	}
 
 	// Legacy escape hatch — prefer the `migrate` subcommand (see runMigrateCommand)
 	// which does this without the rest of server startup.
